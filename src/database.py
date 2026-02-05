@@ -2,7 +2,7 @@
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# SQLite database (file-based)
+
 DATABASE_URL = "sqlite:///./mems.db"
 
 engine = create_engine(
@@ -12,7 +12,6 @@ engine = create_engine(
 )
 
 
-# Enable foreign keys for SQLite
 @event.listens_for(engine, "connect")
 def set_sqlite_pragma(dbapi_connection, connection_record):
     cursor = dbapi_connection.cursor()
