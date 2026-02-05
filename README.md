@@ -1,4 +1,4 @@
-Medical Encounter Management System (MEMS)
+Medical Encounter Management System 
 
 A production-ready backend application for managing patients, doctors, and medical appointments.
 
@@ -7,7 +7,7 @@ FastAPI
 SQLAlchemy
 MySQL
 Pytest
-GitHub Actions (CI)
+GitHub Actions 
 
 Key Features
 Patient creation and retrieval
