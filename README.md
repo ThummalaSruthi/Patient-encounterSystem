@@ -23,4 +23,4 @@ uvicorn src.main:app --reload
 
 Once running, open:
 API Docs: http://127.0.0.1:8000/docs
-Health Check: http://127.0.0.1:8000/health
+
