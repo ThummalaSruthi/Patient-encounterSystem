@@ -31,9 +31,6 @@ app = FastAPI(
 )
 
 
-# --------------------------------------------------
-# ROOT & HEALTH
-# --------------------------------------------------
 @app.get("/")
 def root():
     return {"message": "MEMS FastAPI is running", "docs": "/docs", "health": "/health"}
@@ -44,9 +41,6 @@ def health():
     return {"status": "UP"}
 
 
-# --------------------------------------------------
-# PATIENT APIs
-# --------------------------------------------------
 @app.post("/patients", response_model=PatientRead, status_code=201)
 def create_patient_api(payload: PatientCreate, db: Session = Depends(get_db)):
     return create_patient(db, payload)
@@ -57,9 +51,6 @@ def get_patient_api(patient_id: int, db: Session = Depends(get_db)):
     return get_patient(db, patient_id)
 
 
-# --------------------------------------------------
-# DOCTOR APIs
-# --------------------------------------------------
 @app.post("/doctors", response_model=DoctorRead, status_code=201)
 def create_doctor_api(payload: DoctorCreate, db: Session = Depends(get_db)):
     return create_doctor(db, payload)
@@ -75,9 +66,6 @@ def deactivate_doctor_api(doctor_id: int, db: Session = Depends(get_db)):
     return deactivate_doctor(db, doctor_id)
 
 
-# --------------------------------------------------
-# APPOINTMENT APIs
-# --------------------------------------------------
 @app.post("/appointments", response_model=AppointmentRead, status_code=201)
 def create_appointment_api(payload: AppointmentCreate, db: Session = Depends(get_db)):
     return create_appointment(db, payload)

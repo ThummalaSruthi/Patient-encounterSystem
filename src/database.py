@@ -2,7 +2,6 @@
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-
 DATABASE_URL = "sqlite:///./mems.db"
 
 engine = create_engine(
